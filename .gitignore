@@ -30,8 +30,9 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+#environment files
+.env
+.env.*
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +42,4 @@ example
 # generated native folders
 /ios
 /android
+
