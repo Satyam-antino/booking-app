@@ -1,9 +1,13 @@
 {
   "name": "booking-app",
   "version": "1.0.0",
-  "main": "expo-router/entry",
+  "main": "index.ts",
   "dependencies": {
     "@expo/ui": "~57.0.26",
+    "@react-navigation/bottom-tabs": "^7.22.0",
+    "@react-navigation/native": "^7.5.2",
+    "@react-navigation/native-stack": "^7.21.1",
+    "@tanstack/react-query": "^5.108.4",
     "expo": "^57.0.0",
     "expo-constants": "~57.0.25",
     "expo-device": "~57.0.2",
@@ -11,7 +15,6 @@
     "expo-glass-effect": "~57.0.5",
     "expo-image": "~57.0.5",
     "expo-linking": "~57.0.14",
-    "expo-router": "~57.0.32",
     "expo-splash-screen": "~57.0.12",
     "expo-status-bar": "~57.0.1",
     "expo-symbols": "~57.0.3",
