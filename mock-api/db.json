@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Organizer One",
+      "email": "organizer@test.com",
+      "password": "123456",
+      "role": "organizer"
+    },
+    {
+      "id": "2",
+      "name": "Attendee One",
+      "email": "attendee@test.com",
+      "password": "123456",
+      "role": "attendee"
+    }
+  ],
+  "events": [],
+  "bookings": []
+}
