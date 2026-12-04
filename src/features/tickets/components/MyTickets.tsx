@@ -1,18 +1,17 @@
-import { ActivityIndicator, Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
-
 import { useQueries } from '@tanstack/react-query';
-
-import { useCancelBooking } from '../../bookings/hooks/useCancelBooking';
-import { useMyBookings } from '../../bookings/hooks/useMyBookings';
-
+import { ActivityIndicator, Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
 import { getEventById } from '../../events/services/event.service';
 
+import { useCancelBooking } from '../../bookings/hooks/useCancelBooking';
+
+import { useLocalTickets } from '../hooks/useLocalTickets';
 export default function MyTickets() {
-   const { data: bookings, isLoading, isError, refetch, isRefetching } = useMyBookings();
+   //const { data: bookings, isLoading, isError, refetch, isRefetching } = useMyBookings();
+   const { data: tickets, isLoading, isError, refetch } = useLocalTickets();
 
    const cancelBookingMutation = useCancelBooking();
 
-   const uniqueEventIds = [...new Set((bookings ?? []).map((booking) => booking.eventId))];
+   const uniqueEventIds = [...new Set((tickets ?? []).map((ticket) => ticket.eventId))];
 
    const eventQueries = useQueries({
       queries: uniqueEventIds.map((eventId) => ({
@@ -23,6 +22,7 @@ export default function MyTickets() {
    });
 
    const handleCancelBooking = (bookingId: string) => {
+      console.log('Attempting to cancel booking with ID:', bookingId);
       Alert.alert('Cancel Booking', 'Are you sure you want to cancel this booking?', [
          {
             text: 'No',
@@ -88,7 +88,7 @@ export default function MyTickets() {
       );
    }
 
-   if (!bookings?.length) {
+   if (!tickets?.length) {
       return (
          <View
             style={{
@@ -104,10 +104,10 @@ export default function MyTickets() {
 
    return (
       <FlatList
-         data={bookings}
+         data={tickets}
          keyExtractor={(item) => item.id}
          contentContainerStyle={{ padding: 16 }}
-         refreshing={isRefetching}
+         refreshing={false}
          onRefresh={refetch}
          renderItem={({ item }) => {
             const eventQueryIndex = uniqueEventIds.indexOf(item.eventId);

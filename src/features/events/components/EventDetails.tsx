@@ -10,6 +10,8 @@ import { useEventDetails } from '../hooks/useEventDetails';
 import { useAuthStore } from '../../../store/auth.store';
 import { useCreateBooking } from '../../bookings/hooks/useCreateBookings';
 
+import { saveTicket } from '../../../database/ticket-storage.service';
+
 export default function EventDetails() {
    const handleBooking = () => {
       if (!event || !user) {
@@ -31,8 +33,20 @@ export default function EventDetails() {
             bookedAt: new Date().toISOString(),
          },
          {
-            onSuccess: () => {
-               Alert.alert('Success', 'Your booking is confirmed!');
+            onSuccess: async (booking) => {
+               await saveTicket({
+                  bookingId: String(booking.id),
+                  eventId: String(event.id),
+                  attendeeId: String(user.id),
+                  eventTitle: event.title,
+                  venue: event.venue,
+                  eventDate: event.date,
+                  seats: booking.seats,
+                  status: 'confirmed',
+                  bookedAt: booking.bookedAt,
+               });
+
+               Alert.alert('Booking Successful', 'Your ticket has been saved locally.');
                setSelectedSeats(1);
             },
             onError: (error) => {

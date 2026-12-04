@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { updateTicketStatus } from '../../../database/ticket-storage.service';
 
 import { cancelBooking } from '../services/booking.service';
 
@@ -6,22 +7,19 @@ export function useCancelBooking() {
    const queryClient = useQueryClient();
 
    return useMutation({
-      mutationFn: (bookingId: string) => cancelBooking(bookingId),
+      mutationFn: async (bookingId: string) => {
+         console.log('Cancelling booking with ID:', bookingId);
+         const booking = await cancelBooking(bookingId);
 
-      onSuccess: () => {
-         console.log('Booking cancelled successfully');
+         await updateTicketStatus(String(bookingId), 'cancelled');
 
-         queryClient.invalidateQueries({
-            queryKey: ['bookings'],
-         });
-
-         queryClient.invalidateQueries({
-            queryKey: ['events'],
-         });
+         return booking;
       },
 
-      onError: (error) => {
-         console.log('Booking cancellation failed:', error);
+      onSuccess: () => {
+         queryClient.invalidateQueries({ queryKey: ['bookings'] });
+         queryClient.invalidateQueries({ queryKey: ['events'] });
+         queryClient.invalidateQueries({ queryKey: ['local-tickets'] });
       },
    });
 }
