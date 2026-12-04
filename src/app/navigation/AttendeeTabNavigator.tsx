@@ -1,8 +1,8 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import LogOut from '@/features/auth/components/Logout';
-import ExploreEvents from '../../features/events/components/ExploreEvents';
 import MyTickets from '../../features/tickets/components/MyTickets';
+import ExploreStackNavigator from './ExploreStackNavigator';
 
 const Tab = createBottomTabNavigator();
 
@@ -15,10 +15,11 @@ export default function AttendeeTabNavigator() {
             tabBarInactiveTintColor: '#9CA3AF',
          }}
       >
-         <Tab.Screen name="Explore" component={ExploreEvents} />
+         {/* <Tab.Screen name="Explore" component={ExploreEvents} /> */}
 
          <Tab.Screen name="My Tickets" component={MyTickets} />
          <Tab.Screen name="Settings" component={LogOut} />
+         <Tab.Screen name="Explore" component={ExploreStackNavigator} options={{ headerShown: false }} />
       </Tab.Navigator>
    );
 }
