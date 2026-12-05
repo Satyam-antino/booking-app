@@ -1,10 +1,12 @@
 import { useQueries } from '@tanstack/react-query';
-import { ActivityIndicator, Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Pressable, Text, View } from 'react-native';
 import { getEventById } from '../../events/services/event.service';
 
 import { useCancelBooking } from '../../bookings/hooks/useCancelBooking';
 
 import { useLocalTickets } from '../hooks/useLocalTickets';
+import TicketCard from './TicketCard';
+
 export default function MyTickets() {
    //const { data: bookings, isLoading, isError, refetch, isRefetching } = useMyBookings();
    const { data: tickets, isLoading, isError, refetch } = useLocalTickets();
@@ -109,107 +111,116 @@ export default function MyTickets() {
          contentContainerStyle={{ padding: 16 }}
          refreshing={false}
          onRefresh={refetch}
-         renderItem={({ item }) => {
-            const eventQueryIndex = uniqueEventIds.indexOf(item.eventId);
-            const eventQuery = eventQueries[eventQueryIndex];
-            const event = eventQuery?.data;
+         // renderItem={({ item }) => {
+         //    const eventQueryIndex = uniqueEventIds.indexOf(item.eventId);
+         //    const eventQuery = eventQueries[eventQueryIndex];
+         //    const event = eventQuery?.data;
 
-            return (
-               <View
-                  style={{
-                     padding: 16,
-                     marginBottom: 16,
-                     borderRadius: 12,
-                     backgroundColor: '#FFFFFF',
-                     borderWidth: 1,
-                     borderColor: '#E5E7EB',
-                  }}
-               >
-                  {event?.coverImage && (
-                     <Image
-                        source={{ uri: event.coverImage }}
-                        style={{
-                           width: '100%',
-                           height: 170,
-                           borderRadius: 8,
-                           marginBottom: 12,
-                        }}
-                        resizeMode="cover"
-                     />
-                  )}
+         //    return (
+         //       <View
+         //          style={{
+         //             padding: 16,
+         //             marginBottom: 16,
+         //             borderRadius: 12,
+         //             backgroundColor: '#FFFFFF',
+         //             borderWidth: 1,
+         //             borderColor: '#E5E7EB',
+         //          }}
+         //       >
+         //          {event?.coverImage && (
+         //             <Image
+         //                source={{ uri: event.coverImage }}
+         //                style={{
+         //                   width: '100%',
+         //                   height: 170,
+         //                   borderRadius: 8,
+         //                   marginBottom: 12,
+         //                }}
+         //                resizeMode="cover"
+         //             />
+         //          )}
 
-                  {eventQuery?.isLoading ? (
-                     <ActivityIndicator />
-                  ) : event ? (
-                     <>
-                        <Text
-                           style={{
-                              fontSize: 18,
-                              fontWeight: 'bold',
-                           }}
-                        >
-                           {event.title}
-                        </Text>
+         //          {eventQuery?.isLoading ? (
+         //             <ActivityIndicator />
+         //          ) : event ? (
+         //             <>
+         //                <Text
+         //                   style={{
+         //                      fontSize: 18,
+         //                      fontWeight: 'bold',
+         //                   }}
+         //                >
+         //                   {event.title}
+         //                </Text>
 
-                        <Text style={{ marginTop: 8 }}>Venue: {event.venue}</Text>
+         //                <Text style={{ marginTop: 8 }}>Venue: {event.venue}</Text>
 
-                        <Text style={{ marginTop: 4 }}>Date: {new Date(event.date).toLocaleString()}</Text>
-                     </>
-                  ) : (
-                     <Text>Event details unavailable.</Text>
-                  )}
+         //                <Text style={{ marginTop: 4 }}>Date: {new Date(event.date).toLocaleString()}</Text>
+         //             </>
+         //          ) : (
+         //             <Text>Event details unavailable.</Text>
+         //          )}
 
-                  <View
-                     style={{
-                        marginTop: 16,
-                        paddingTop: 12,
-                        borderTopWidth: 1,
-                        borderTopColor: '#E5E7EB',
-                     }}
-                  >
-                     <Text style={{ fontWeight: 'bold', fontSize: 16 }}>Booking #{item.id}</Text>
+         //          <View
+         //             style={{
+         //                marginTop: 16,
+         //                paddingTop: 12,
+         //                borderTopWidth: 1,
+         //                borderTopColor: '#E5E7EB',
+         //             }}
+         //          >
+         //             <Text style={{ fontWeight: 'bold', fontSize: 16 }}>Booking #{item.id}</Text>
 
-                     <Text style={{ marginTop: 8 }}>Seats booked: {item.seats}</Text>
+         //             <Text style={{ marginTop: 8 }}>Seats booked: {item.seats}</Text>
 
-                     <Text style={{ marginTop: 4 }}>Booked on: {new Date(item.bookedAt).toLocaleString()}</Text>
+         //             <Text style={{ marginTop: 4 }}>Booked on: {new Date(item.bookedAt).toLocaleString()}</Text>
 
-                     <Text
-                        style={{
-                           marginTop: 8,
-                           fontWeight: 'bold',
-                           color: item.status === 'confirmed' ? '#16A34A' : '#DC2626',
-                        }}
-                     >
-                        Status: {item.status.toUpperCase()}
-                     </Text>
-                  </View>
+         //             <Text
+         //                style={{
+         //                   marginTop: 8,
+         //                   fontWeight: 'bold',
+         //                   color: item.status === 'confirmed' ? '#16A34A' : '#DC2626',
+         //                }}
+         //             >
+         //                Status: {item.status.toUpperCase()}
+         //             </Text>
+         //          </View>
 
-                  {item.status === 'confirmed' && (
-                     <Pressable
-                        disabled={cancelBookingMutation.isPending}
-                        onPress={() => handleCancelBooking(item.id)}
-                        style={{
-                           marginTop: 16,
-                           padding: 12,
-                           borderRadius: 8,
-                           backgroundColor: '#DC2626',
-                           alignItems: 'center',
-                           opacity: cancelBookingMutation.isPending ? 0.5 : 1,
-                        }}
-                     >
-                        <Text
-                           style={{
-                              color: '#FFFFFF',
-                              fontWeight: 'bold',
-                           }}
-                        >
-                           {cancelBookingMutation.isPending ? 'Cancelling...' : 'Cancel Booking'}
-                        </Text>
-                     </Pressable>
-                  )}
-               </View>
-            );
-         }}
+         //          {item.status === 'confirmed' && (
+         //             <Pressable
+         //                disabled={cancelBookingMutation.isPending}
+         //                onPress={() => handleCancelBooking(item.id)}
+         //                style={{
+         //                   marginTop: 16,
+         //                   padding: 12,
+         //                   borderRadius: 8,
+         //                   backgroundColor: '#DC2626',
+         //                   alignItems: 'center',
+         //                   opacity: cancelBookingMutation.isPending ? 0.5 : 1,
+         //                }}
+         //             >
+         //                <Text
+         //                   style={{
+         //                      color: '#FFFFFF',
+         //                      fontWeight: 'bold',
+         //                   }}
+         //                >
+         //                   {cancelBookingMutation.isPending ? 'Cancelling...' : 'Cancel Booking'}
+         //                </Text>
+         //             </Pressable>
+         //          )}
+         //       </View>
+         //    );
+         // }}
+         //renderItem={({ item }) => <TicketCard ticket={item} />}
+         renderItem={({ item }) => (
+            <TicketCard
+               ticket={item}
+               onCancel={() => {
+                  cancelBookingMutation.mutate(String(item.bookingId));
+               }}
+            />
+         )}
       />
    );
 }

@@ -1,17 +1,16 @@
 import { useLogout } from '@/features/auth/hooks/useLogout';
 import { useAuthStore } from '@/store/auth.store';
 import { Pressable, Text, View } from 'react-native';
-import { getDatabase } from '../../../database/db';
 export default function LogOut() {
-   const handleDatabaseTest = async () => {
-      try {
-         const db = await getDatabase();
+   // const handleDatabaseTest = async () => {
+   //    try {
+   //       const db = await getDatabase();
 
-         console.log('Database ready:', !!db);
-      } catch (error) {
-         console.log('Database initialization failed:', error);
-      }
-   };
+   //       console.log('Database ready:', !!db);
+   //    } catch (error) {
+   //       console.log('Database initialization failed:', error);
+   //    }
+   // };
    const user = useAuthStore((state) => state.user);
 
    const logoutMutation = useLogout();
@@ -29,8 +28,8 @@ export default function LogOut() {
          <Text style={{ marginTop: 10 }}>Your role: {user?.role}</Text>
 
          <Pressable
-            //onPress={() => logoutMutation.mutate()}
-            onPress={handleDatabaseTest}
+            onPress={() => logoutMutation.mutate()}
+            //onPress={handleDatabaseTest}
             disabled={logoutMutation.isPending}
             style={{
                backgroundColor: '#DC2626',

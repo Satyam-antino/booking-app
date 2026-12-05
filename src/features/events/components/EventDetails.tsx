@@ -11,6 +11,7 @@ import { useAuthStore } from '../../../store/auth.store';
 import { useCreateBooking } from '../../bookings/hooks/useCreateBookings';
 
 import { saveTicket } from '../../../database/ticket-storage.service';
+import { scheduleEventReminder } from '../../../services/notifications/notification.service';
 
 export default function EventDetails() {
    const handleBooking = () => {
@@ -48,6 +49,8 @@ export default function EventDetails() {
 
                Alert.alert('Booking Successful', 'Your ticket has been saved locally.');
                setSelectedSeats(1);
+               const notificationId = await scheduleEventReminder(event.id, event.title, event.date);
+               console.log('Reminder notification ID:', notificationId);
             },
             onError: (error) => {
                Alert.alert('Booking Failed', error.message || 'Please try again');

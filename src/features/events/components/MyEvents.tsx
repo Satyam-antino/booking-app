@@ -1,4 +1,5 @@
 import { ActivityIndicator, Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { sendEventCancellationNotification } from '../../../services/notifications/notification.service';
 import { useCancelEvent } from '../hooks/useCancelEvent';
 import { useMyEvents } from '../hooks/useMyEvents';
 
@@ -69,8 +70,9 @@ export default function MyEvents() {
                            {
                               text: 'Yes, Cancel',
                               style: 'destructive',
-                              onPress: () => {
-                                 cancelMutation.mutate(item.id);
+                              onPress: async () => {
+                                 cancelMutation.mutate(item);
+                                 await sendEventCancellationNotification(item.id, item.title);
                               },
                            },
                         ]);

@@ -20,10 +20,10 @@
       "id": 1,
       "title": "React Native Developer Meetup",
       "description": "Learn React Native development and connect with developers.",
-      "date": "2026-12-24T06:24:54.533Z",
+      "date": "2026-12-05T04:38:30.000Z",
       "venue": "Delhi",
       "totalSeats": 10,
-      "availableSeats": 10,
+      "availableSeats": 3,
       "coverImage": "file:///data/user/0/com.anonymous.bookingapp/cache/ImagePicker/9348a7cd-9a81-4b4f-b963-a1e30c0176a7.jpeg",
       "organizerId": "1",
       "createdAt": "2026-12-03T06:25:15.611Z",
@@ -36,11 +36,11 @@
       "date": "2026-12-25T10:00:00.000Z",
       "venue": "Noida",
       "totalSeats": 50,
-      "availableSeats": 50,
+      "availableSeats": 48,
       "coverImage": "file:///data/user/0/com.anonymous.bookingapp/cache/ImagePicker/9348a7cd-9a81-4b4f-b963-a1e30c0176a7.jpeg",
       "organizerId": "1",
       "createdAt": "2026-12-03T06:25:15.611Z",
-      "status": "active"
+      "status": "cancelled"
     },
     {
       "id": 3,
@@ -49,11 +49,11 @@
       "date": "2026-12-26T09:30:00.000Z",
       "venue": "Gurugram",
       "totalSeats": 100,
-      "availableSeats": 100,
+      "availableSeats": 98,
       "coverImage": "file:///data/user/0/com.anonymous.bookingapp/cache/ImagePicker/9348a7cd-9a81-4b4f-b963-a1e30c0176a7.jpeg",
       "organizerId": "1",
       "createdAt": "2026-12-03T06:25:15.611Z",
-      "status": "active"
+      "status": "cancelled"
     },
     {
       "id": 4,
@@ -85,10 +85,10 @@
       "id": 6,
       "title": "Node.js Backend Bootcamp",
       "description": "Learn backend development, APIs and authentication.",
-      "date": "2026-12-29T08:30:00.000Z",
+      "date": "2026-12-05T04:45:00.000Z",
       "venue": "Ghaziabad",
       "totalSeats": 40,
-      "availableSeats": 40,
+      "availableSeats": 39,
       "coverImage": "file:///data/user/0/com.anonymous.bookingapp/cache/ImagePicker/9348a7cd-9a81-4b4f-b963-a1e30c0176a7.jpeg",
       "organizerId": "1",
       "createdAt": "2026-12-03T06:25:15.611Z",
@@ -105,7 +105,7 @@
       "coverImage": "file:///data/user/0/com.anonymous.bookingapp/cache/ImagePicker/9348a7cd-9a81-4b4f-b963-a1e30c0176a7.jpeg",
       "organizerId": "1",
       "createdAt": "2026-12-03T06:25:15.611Z",
-      "status": "active"
+      "status": "cancelled"
     },
     {
       "id": 8,
@@ -325,6 +325,108 @@
       "status": "cancelled",
       "bookedAt": "2026-12-04T16:38:15.629Z",
       "id": 6
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 2,
+      "status": "cancelled",
+      "bookedAt": "2026-12-05T04:14:53.944Z",
+      "id": 7
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 2,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:23:08.283Z",
+      "id": 8
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 1,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:26:15.214Z",
+      "id": 9
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 1,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:27:29.896Z",
+      "id": 10
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 1,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:28:38.891Z",
+      "id": 11
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 1,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:34:57.087Z",
+      "id": 12
+    },
+    {
+      "eventId": 1,
+      "attendeeId": "2",
+      "seats": 1,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:35:47.346Z",
+      "id": 13
+    },
+    {
+      "eventId": 6,
+      "attendeeId": "2",
+      "seats": 1,
+      "status": "confirmed",
+      "bookedAt": "2026-12-05T04:43:43.940Z",
+      "id": 14
+    },
+    {
+      "eventId": 2,
+      "attendeeId": "2",
+      "seats": 2,
+      "status": "cancelled",
+      "bookedAt": "2026-12-05T05:16:02.068Z",
+      "id": 15
+    },
+    {
+      "eventId": 3,
+      "attendeeId": "2",
+      "seats": 2,
+      "status": "cancelled",
+      "bookedAt": "2026-12-05T06:23:39.769Z",
+      "id": 16
+    }
+  ],
+  "notifications": [
+    {
+      "attendeeId": "2",
+      "eventId": 2,
+      "title": "Event Cancelled",
+      "message": "The event \"JavaScript Community Meetup\" has been cancelled by the organizer.",
+      "type": "event_cancelled",
+      "isRead": true,
+      "createdAt": "2026-12-05T05:16:51.748Z",
+      "id": 1
+    },
+    {
+      "attendeeId": "2",
+      "eventId": 3,
+      "title": "Event Cancelled",
+      "message": "The event \"Tech Innovation Summit\" has been cancelled by the organizer.",
+      "type": "event_cancelled",
+      "isRead": true,
+      "createdAt": "2026-12-05T06:24:26.409Z",
+      "id": 2
     }
   ]
 }

@@ -19,7 +19,10 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.bookingapp"
+      "package": "com.anonymous.bookingapp",
+      "permissions": [
+        "SCHEDULE_EXACT_ALARM"
+      ]
     },
     "web": {
       "output": "single",
@@ -44,7 +47,8 @@
         {
           "useSQLCipher": true
         }
-      ]
+      ],
+       "expo-notifications"
     ],
     "experiments": {
       "reactCompiler": true

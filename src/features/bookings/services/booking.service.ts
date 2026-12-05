@@ -73,9 +73,12 @@ export async function cancelBooking(bookingId: string): Promise<Booking> {
    }
 }
 export async function getBookingsByEvent(eventId: string): Promise<Booking[]> {
+   console.log(`Fetching bookings for event ID: ${eventId}`);
    const response = await apiClient.get<Booking[]>('/bookings', {
       params: { eventId },
    });
+
+   console.log(`Found ${response.data.length} bookings for event ID: ${eventId}`);
 
    return response.data;
 }

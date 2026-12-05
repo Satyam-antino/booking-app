@@ -3,14 +3,22 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { cancelEventBookings } from '../../bookings/services/booking.service';
 import { cancelEvent } from '../services/event.service';
 
+import { createEventCancellationNotifications } from '../../notifications/service/notification-api.service';
+import { Event } from '../types/event.types';
+
 export function useCancelEvent() {
    const queryClient = useQueryClient();
 
    return useMutation({
-      mutationFn: async (eventId: string) => {
-         const cancelledEvent = await cancelEvent(eventId);
+      mutationFn: async (event: Event) => {
+         console.log('Cancelling event with ID:', event.id);
+         await createEventCancellationNotifications(event.id, event.title);
+         console.log('Event cancellation notifications sent');
 
-         await cancelEventBookings(eventId);
+         const cancelledEvent = await cancelEvent(event.id);
+         console.log('Event cancelled:', cancelledEvent);
+
+         await cancelEventBookings(event.id);
 
          return cancelledEvent;
       },
